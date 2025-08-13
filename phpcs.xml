@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<ruleset name="Vue Plugin PHPCS Ruleset">
+    <description>PHP CodeSniffer ruleset for Vue Plugin following WordPress Coding Standards</description>
+
+    <!-- Include WordPress Coding Standards -->
+    <rule ref="WordPress-Core"/>
+    <rule ref="WordPress-Docs"/>
+    <rule ref="WordPress-Extra"/>
+
+    <!-- Include PHP Compatibility -->
+    <rule ref="PHPCompatibility"/>
+
+    <!-- Custom exclusions -->
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/dist/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+
+    <!-- File patterns to check - Only PHP files -->
+	<file>.</file>
+    <!-- Exclude patterns -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/dist/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+    <exclude-pattern>*/.git/*</exclude-pattern>
+    <exclude-pattern>*/.github/*</exclude-pattern>
+    <exclude-pattern>*/.vscode/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+            
+    <!-- Only scan PHP files -->
+    <arg name="extensions" value="php"/>
+    <arg name="basepath" value="./"/>
+    <arg name="ignore" value="*.js,*.css,*.json,*.md,*.txt,*.xml,*.yml,*.yaml,*.bat,*.sh"/>
+
+    <!-- Show progress -->
+    <arg value="p"/>
+    
+    <!-- Show colors -->
+    <arg value="s"/>
+    
+    <!-- Show source codes -->
+    <arg value="n"/>
+    
+    <!-- Show sniff codes -->
+    <arg value="a"/>
+
+    <!-- Text Domain Rules -->
+    <!-- WordPress-Extra includes these important rules: -->
+    <!-- WordPress.WP.I18n.MissingTextDomain - Checks for missing text domain in __() calls -->
+    <!-- WordPress.WP.I18n.NonSingularStringLiteral - Checks for non-singular string literals -->
+    <!-- WordPress.WP.I18n.TextDomainMismatch - Checks for text domain mismatches -->
+    
+    <!-- Custom text domain rule for this plugin -->
+    <rule ref="WordPress.WP.I18n.MissingTextDomain"/>
+    <rule ref="WordPress.WP.I18n.NonSingularStringLiteral"/>
+    <rule ref="WordPress.WP.I18n.TextDomainMismatch"/>
+    
+    <!-- Allow specific text domain for this plugin -->
+    <rule ref="WordPress.WP.I18n.TextDomainMismatch">
+        <properties>
+            <property name="text_domain" value="vue-plugin"/>
+        </properties>
+    </rule>
+</ruleset>

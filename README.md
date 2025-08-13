@@ -91,6 +91,126 @@ vue-plugin/
 - **Loading States** - Smooth loading animations
 - **Tailwind CSS** - Utility-first styling with WordPress theme colors
 
+## Code Quality & Standards
+
+### PHP CodeSniffer (PHPCS) Setup
+
+This plugin follows WordPress Coding Standards (WPCS) and uses PHP CodeSniffer for code quality checks.
+
+#### Installation
+
+```bash
+# Install Composer dependencies (including PHPCS)
+composer install
+
+# Or install only dev dependencies
+composer install --dev
+```
+
+**Note:** If you get "composer command not found" error, you have two options:
+
+1. **Install Composer globally** (recommended):
+   - Download from: https://getcomposer.org/download/
+   - Or use: `php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"`
+
+2. **Use the direct PHPCS scripts** (no Composer required):
+   - Windows: `run-phpcs.bat test`
+   - Linux/Mac: `./run-phpcs.sh test`
+
+#### Available Commands
+
+```bash
+# Run PHPCS checks
+composer run phpcs
+
+# Auto-fix coding standards issues
+composer run phpcbf
+
+# Quick check (summary only)
+composer run phpcs:check
+
+# Full detailed report
+composer run phpcs:full
+
+# Strict check with additional rules
+composer run phpcs:strict
+
+# Check only text domain issues
+composer run phpcs:textdomain
+
+# Check only security issues
+composer run phpcs:security
+
+# Using npm scripts
+npm run phpcs
+npm run phpcbf
+npm run lint
+npm run lint:strict
+npm run lint:textdomain
+
+# Direct PHPCS (no Composer required)
+# Windows
+run-phpcs.bat test
+run-phpcs.bat check
+run-phpcs.bat textdomain
+
+# Linux/Mac
+./run-phpcs.sh test
+./run-phpcs.sh check
+./run-phpcs.sh textdomain
+```
+
+#### Configuration
+
+- **`phpcs.xml`** - Main PHPCS configuration file
+- **`.phpcsignore`** - Files and directories to exclude from checks
+- **`.editorconfig`** - Editor configuration for consistent formatting
+
+#### Standards Applied
+
+- **WordPress-Core** - Core WordPress coding standards
+- **WordPress-Docs** - Documentation standards  
+- **WordPress-Extra** - Extra WordPress rules (includes text domain validation)
+- **PHPCompatibility** - PHP version compatibility checks
+- **PSR1 & PSR2** - PHP coding standards (in strict mode)
+
+#### Text Domain Validation
+
+The plugin now includes comprehensive text domain checking:
+
+- **Missing Text Domain** - Ensures all `__()`, `_e()`, `esc_html__()` calls have text domains
+- **Text Domain Mismatch** - Validates that the correct text domain (`vue-plugin`) is used
+- **Non-singular String Literals** - Checks for proper pluralization handling
+- **Missing Translator Comments** - Ensures proper documentation for translators
+
+#### Security & Best Practices
+
+Additional security checks include:
+- **Escape Output** - Ensures proper escaping of output
+- **Nonce Verification** - Validates nonce usage
+- **Input Validation** - Checks for proper input sanitization
+- **Database Security** - Validates prepared statements usage
+
+#### GitHub Actions
+
+Automated PHPCS checks run on:
+- Push to `main` and `develop` branches
+- Pull requests to `main` and `develop` branches
+
+#### Troubleshooting
+
+**Problem: "composer command not found"**
+- **Solution 1:** Install Composer globally from https://getcomposer.org/download/
+- **Solution 2:** Use the direct PHPCS scripts: `run-phpcs.bat test` (Windows) or `./run-phpcs.sh test` (Linux/Mac)
+
+**Problem: "No output from PHPCS"**
+- **Solution 1:** Check if vendor directory exists: `ls vendor/bin/`
+- **Solution 2:** Run the test command: `run-phpcs.bat test`
+- **Solution 3:** Check if there are PHP files to analyze
+
+**Problem: "PHPCS standards not found"**
+- **Solution:** Run `composer install` to install WordPress Coding Standards
+
 ## Technical Details
 
 ### WordPress Integration

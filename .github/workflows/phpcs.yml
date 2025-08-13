@@ -1,0 +1,36 @@
+name: PHP CodeSniffer
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.1'
+        extensions: mbstring, xml, ctype, iconv, intl, pcre, dom, filter, gd, json, mbstring, pdo, phar, posix, reflection, session, simplexml, spl, standard, tokenizer, xml, xmlreader, xmlwriter, zip, zlib
+        coverage: none
+    
+    - name: Install Composer
+      uses: ramsey/composer-install@v4
+      with:
+        composer-options: --no-dev --optimize-autoloader
+    
+    - name: Install PHPCS dependencies
+      run: composer install --no-interaction --prefer-dist --optimize-autoloader
+    
+    - name: Run PHPCS
+      run: composer run phpcs:check
+    
+    - name: Run PHPCS (full report)
+      if: failure()
+      run: composer run phpcs:full

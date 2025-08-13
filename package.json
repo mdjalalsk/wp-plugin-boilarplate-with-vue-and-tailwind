@@ -7,7 +7,17 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "watch": "vite build --watch"
+    "watch": "vite build --watch",
+    "phpcs": "composer run phpcs",
+    "phpcbf": "composer run phpcbf",
+    "phpcs:check": "composer run phpcs:check",
+    "phpcs:full": "composer run phpcs:full",
+    "phpcs:strict": "composer run phpcs:strict",
+    "phpcs:textdomain": "composer run phpcs:textdomain",
+    "phpcs:security": "composer run phpcs:security",
+    "lint": "npm run phpcs:check",
+    "lint:strict": "npm run phpcs:strict",
+    "lint:textdomain": "npm run phpcs:textdomain"
   },
   "keywords": [
     "wordpress",

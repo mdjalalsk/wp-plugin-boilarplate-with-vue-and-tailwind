@@ -1,0 +1,34 @@
+{
+    "name": "skplugin/vue-plugin",
+    "description": "WordPress plugin with Vue.js admin dashboard and Tailwind CSS",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Your Name",
+            "email": "your.email@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpcompatibility/php-compatibility": "^9.3",
+        "wp-coding-standards/wpcs": "^3.0",
+        "phpcsstandards/phpcsutils": "^1.0",
+        "phpcsstandards/phpcsextra": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "vendor/bin/phpcs --standard=phpcs.xml --report=summary",
+        "lint:fix": "vendor/bin/phpcbf --standard=phpcs.xml",
+        "lint:full": "vendor/bin/phpcs --standard=phpcs.xml --report=full",
+        "phpcs": "vendor/bin/phpcs --standard=phpcs.xml --report=summary",
+        "phpcbf": "vendor/bin/phpcbf --standard=phpcs.xml"
+    }
+}
